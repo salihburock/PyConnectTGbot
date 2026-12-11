@@ -7,6 +7,7 @@ import codecs
 import subprocess as sp
 import cv2
 import time
+from gtts import gTTS
 from functools import *
 import json
 import sys
