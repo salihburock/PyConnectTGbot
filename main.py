@@ -1,8 +1,7 @@
-from gtts import gTTS
 from playsound import playsound
 import telebot
 import pyautogui
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageGrab
 import os
 import codecs
 import subprocess as sp
@@ -13,6 +12,7 @@ import json
 import sys
 homedir = "/home/salih/gits"
 jf = json.load(open(f'{homedir}/PyConnectTGbot/admins.json'))
+
 def photocap():
     import cv2
     camera_port = 0
@@ -47,13 +47,15 @@ def strt(message):
 @bot.message_handler(commands=['ss','screenshot'])
 @restrict()
 def test(message):
-    if os.environ["XDG_SESSION_TYPE"]=="wayland":
+    if 1==0: #os.environ["XDG_SESSION_TYPE"]=="wayland":
         os.system(f'grim -c -t png "{homedir}/PyConnectTGbot/ss.png"')
     else:
-        pyautogui.screenshot(f'{homedir}/PyConnectTGbot/ss.png')
+        #pyautogui.screenshot(f'{homedir}/PyConnectTGbot/ss.png')
+        im = ImageGrab.grab() 
+        im.save(f'{homedir}/PyConnectTGbot/ss.png')
     bot.send_photo(message.chat.id, open(f'{homedir}/PyConnectTGbot/ss.png', 'rb'))
     try:
-        os.remove('ss.png')
+        os.remove('')
     except:
         pass
 @bot.message_handler(commands=['cam','camera'])
@@ -69,13 +71,15 @@ def cam(message):
 @restrict()
 def mp(message):
     try:
-        os.remove('{homedir}/PyConnectTGbot/ss.png {homedir}/PyConnectTGbot/ssout.png')
+        os.remove()#'{homedir}/PyConnectTGbot/ss.png {homedir}/PyConnectTGbot/ssout.png')
     except:
         pass
     if os.environ["XDG_SESSION_TYPE"]=="wayland":
         os.system(f'grim -c -t png "{homedir}/PyConnectTGbot/ss.png"')
     else:
-        pyautogui.screenshot(f'{homedir}/PyConnectTGbot/ss.png')
+        #pyautogui.screenshot(f'{homedir}/PyConnectTGbot/ss.png')
+        im = ImageGrab.grab()
+        im.save(f'{homedir}/PyConnectTGbot/ss.png')
     ssimage = Image.open(f'{homedir}/PyConnectTGbot/ss.png')
     xpos = pyautogui.position()[0]
     ypos = pyautogui.position()[1]
@@ -85,11 +89,12 @@ def mp(message):
     bot.send_message(text=str(pyautogui.position()),chat_id=message.chat.id)
     bot.send_photo(message.chat.id, open(f'{homedir}/PyConnectTGbot/ssout.png','rb'))
     try:
-        os.remove(f'{homedir}/PyConnectTGbot/ss.png')
-        os.remove(f'{homedir}/PyConnectTGbot/ssout.png')
+        os.remove('')#f'{homedir}/PyConnectTGbot/ss.png')
+        os.remove('')#f'{homedir}/PyConnectTGbot/ssout.png')
     except:
         pass
 @bot.message_handler(commands=['newfile','nf'])
+@restrict()
 def newf(message):
     inp = message.text
     inplist = inp.split('\n')
@@ -187,6 +192,7 @@ def ptdclick(message):
         pyautogui.doubleClick(x,y)
 
 @bot.message_handler(commands=['restart'])
+@restrict()
 def restart(message):
     bot.reply_to(message,'Restarting...')
     os.execv(sys.executable, ['python'] + sys.argv)
